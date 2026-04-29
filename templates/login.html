@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-4 mx-auto">
+        <div class="card mt-5">
+            <div class="card-header">
+                <h5 class="mb-0">Вход в систему</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('login', next=request.args.get('next')) }}"> <!--создает URL для страницы входа и сохраняет параметр next (чтобы попасть на ту страницу куда изначально хотел)-->
+                    <div class="mb-3"> <!--Поле для логина-->
+                        <label for="username" class="form-label">Логин</label>
+                        <input type="text" class="form-control" id="username" name="username"
+                               value="user" placeholder="Введите логин">
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Пароль</label>
+                        <input type="password" class="form-control" id="password" name="password"
+                               value="qwerty" placeholder="Введите пароль">
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="remember" name="remember">
+                        <label class="form-check-label" for="remember">Запомнить меня</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Войти</button>
+                </form>
+            </div>
+            <div class="card-footer text-muted">
+                <small>Тестовый пользователь: <strong>user</strong> / <strong>qwerty</strong></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

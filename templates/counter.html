@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-6 mx-auto">
+        <div class="card mt-5">
+            <div class="card-body text-center">
+                <h1 class="display-1">{{ count }}</h1>
+                <p class="lead">раз вы посетили эту страницу</p>
+                <hr>
+                <p class="text-muted">
+                    Счетчик работает на основе сессий и персональный для каждого пользователя.
+                    Обновите страницу, чтобы увеличить счетчик.
+                </p>
+                <a href="{{ url_for('counter') }}" class="btn btn-primary">Обновить</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <h1 class="mt-5">Лабораторная работа №3</h1>
+        <p class="lead">
+            Работа с сессиями и аутентификацией пользователей.
+        </p>
+        
+        {% if current_user.is_authenticated %}
+            <div class="alert alert-success">
+                <h5>Добро пожаловать, {{ current_user.id }}!</h5>
+                <p class="mb-0">Вы успешно вошли в систему.</p>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <h5>Вы не авторизованы</h5>
+                <p class="mb-0">Для доступа к секретной странице необходимо <a href="{{ url_for('login') }}">войти</a>.</p>
+            </div>
+        {% endif %}
+        
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Счетчик посещений</h5>
+                        <p class="card-text">Страница с персональным счетчиком посещений, использующим сессии.</p>
+                        <a href="{{ url_for('counter') }}" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Секретная страница</h5>
+                        <p class="card-text">Страница, доступная только авторизованным пользователям.</p>
+                        <a href="{{ url_for('secret') }}" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Авторизация</h5>
+                        <p class="card-text">Вход в систему с логином "user" и паролем "qwerty".</p>
+                        {% if not current_user.is_authenticated %}
+                            <a href="{{ url_for('login') }}" class="btn btn-primary">Войти</a>
+                        {% else %}
+                            <a href="{{ url_for('logout') }}" class="btn btn-danger">Выйти</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
